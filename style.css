@@ -1,0 +1,267 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #05060b;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    overflow-x: hidden;
+    /* Prevents default mobile pulldown refreshes or rubberbanding while interacting */
+    touch-action: manipulation; 
+}
+
+.gallery-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 60px;
+    justify-content: center;
+    align-items: center;
+    max-width: 1600px;
+    width: 100%;
+}
+
+/* ANTI-OVAL PROTECTION: Strict explicit dimensions + aspect ratios */
+.spinner-viewport {
+    width: 350px;
+    height: 350px;
+    max-width: 85vw; /* Keeps it scalable on ultra small screens */
+    max-height: 85vw;
+    aspect-ratio: 1 / 1; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    flex-shrink: 0; /* Forces mobile flexboxes never to compress sides */
+}
+
+.spinner-body {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    aspect-ratio: 1 / 1;
+    will-change: transform;
+}
+
+/* Center Bearing Cap */
+.center-cap {
+    position: absolute;
+    width: 20%; /* Scaled dynamically so it stays perfectly circular too */
+    height: 20%;
+    aspect-ratio: 1 / 1;
+    background: radial-gradient(circle at 35% 35%, #444, #111 75%, #000);
+    border-radius: 50%;
+    z-index: 30;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.8), 
+                inset 0 2px 4px rgba(255,255,255,0.4);
+    border: 4px solid #05060b;
+}
+
+.center-cap::after {
+    content: '';
+    position: absolute;
+    width: 30%;
+    height: 30%;
+    background: #05060b;
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: inset 0 1px 3px rgba(255,255,255,0.3);
+}
+
+/* ===================================================
+   DESIGN 1: CHROMATIC NEBULA
+   =================================================== */
+.nebula .plasma-core {
+    position: absolute;
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #ff007f, #7928ca, #00f0ff, #ff007f);
+    opacity: 0.25;
+    mix-blend-mode: screen;
+}
+.nebula .wing {
+    position: absolute;
+    width: 37%;
+    height: 37%;
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform-origin: 0% 0%;
+    background: radial-gradient(circle at 35% 35%, rgba(255, 0, 127, 0.9), transparent),
+                radial-gradient(circle at 70% 70%, rgba(0, 240, 255, 0.9), transparent),
+                linear-gradient(135deg, #7928ca, #ff0080);
+    box-shadow: inset 0 0 25px rgba(255,255,255,0.5), 0 0 30px rgba(0, 240, 255, 0.3);
+}
+.nebula .wing-1 { transform: translate(-50%, -120%); }
+.nebula .wing-2 { transform: rotate(120deg) translate(-50%, -120%); }
+.nebula .wing-3 { transform: rotate(240deg) translate(-50%, -120%); }
+
+/* ===================================================
+   DESIGN 2: SACRED MANDALA
+   =================================================== */
+.mandala {
+    background: radial-gradient(circle, #0b0f19 30%, #172037 100%);
+    overflow: hidden;
+}
+.mandala .geometry-mesh {
+    position: absolute;
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    border: 10px dashed rgba(0, 255, 136, 0.3);
+    background: repeating-radial-gradient(circle, transparent, transparent 12px, rgba(0, 242, 254, 0.15) 12px, rgba(0, 242, 254, 0.15) 24px);
+}
+.mandala .petal {
+    position: absolute;
+    width: 26%;
+    height: 54%;
+    background: linear-gradient(180deg, rgba(0, 255, 136, 0.75), rgba(0, 119, 255, 0.1));
+    border-radius: 50%;
+    top: 23%; left: 37%;
+    transform-origin: center center;
+    backdrop-filter: blur(1px);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+.mandala .p1 { transform: rotate(0deg); }
+.mandala .p2 { transform: rotate(60deg); }
+.mandala .p3 { transform: rotate(120deg); }
+.mandala .p4 { transform: rotate(180deg); }
+.mandala .p5 { transform: rotate(240deg); }
+.mandala .p6 { transform: rotate(300deg); }
+
+/* ===================================================
+   DESIGN 3: CYBER RADAR
+   =================================================== */
+.radar {
+    background: radial-gradient(circle, #05060b 20%, #111625 100%);
+    overflow: hidden;
+    border: 3px solid #ff0055;
+    box-shadow: inset 0 0 40px rgba(255, 0, 85, 0.2), 0 0 30px rgba(255, 0, 85, 0.2);
+}
+.radar .sweep-gradient {
+    position: absolute;
+    width: 200%; height: 200%;
+    top: -50%; left: -50%;
+    background: conic-gradient(from 0deg, transparent 20%, #ff0055 45%, #ffe600 50%, transparent 55%, #00ffcc 85%, transparent 100%);
+    opacity: 0.85;
+    mix-blend-mode: color-dodge;
+}
+.radar .strobe-ring {
+    position: absolute;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+}
+.radar .ring-small { width: 31%; height: 31%; border-style: dotted; border-color: #00ffcc; }
+.radar .ring-medium { width: 57%; height: 57%; border-style: dashed; border-color: #ffe600; }
+.radar .ring-large { width: 83%; height: 83%; border-style: double; border-width: 4px; border-color: #ff0055; }
+
+/* ===================================================
+   DESIGN 4: PHOTO SPINNER
+   =================================================== */
+.photo-spinner {
+    background: #0d1117;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.05);
+}
+.kinetic-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* ===================================================
+   DESIGN 5: ZEN NAUTILUS
+   =================================================== */
+.nautilus {
+    background: #000;
+    overflow: hidden;
+}
+.nautilus .shell {
+    position: absolute;
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    border-left: 3px solid rgba(255, 215, 0, 0.7);
+    border-top: 1px solid transparent;
+    background: linear-gradient(90deg, rgba(255, 120, 0, 0.15), transparent 60%);
+    top: 0; left: 0;
+    transform-origin: center center;
+}
+.nautilus .spiral-1 { transform: scale(1) rotate(0deg); }
+.nautilus .spiral-2 { transform: scale(0.88) rotate(45deg); border-left-color: #ff8400; }
+.nautilus .spiral-3 { transform: scale(0.77) rotate(90deg); border-left-color: #ff0077; }
+.nautilus .spiral-4 { transform: scale(0.67) rotate(135deg); border-left-color: #b300ff; }
+.nautilus .spiral-5 { transform: scale(0.58) rotate(180deg); border-left-color: #0088ff; }
+.nautilus .spiral-6 { transform: scale(0.50) rotate(225deg); border-left-color: #00ffaa; }
+.nautilus .spiral-7 { transform: scale(0.43) rotate(270deg); border-left-color: #aeff00; }
+.nautilus .spiral-8 { transform: scale(0.36) rotate(315deg); border-left-color: #ffff00; }
+
+/* ===================================================
+   DESIGN 6: CHAKRA LOTUS
+   =================================================== */
+.lotus {
+    background: radial-gradient(circle, #1a091f 20%, #08020c 100%);
+}
+.lotus .lotus-overlay {
+    position: absolute;
+    width: 100%; height: 100%;
+    background: repeating-conic-gradient(from 0deg, rgba(255,255,255,0.05) 0deg 15deg, transparent 15deg 30deg);
+    z-index: 5;
+    border-radius: 50%;
+}
+.lotus .leaf {
+    position: absolute;
+    width: 21%;
+    height: 45%;
+    background: linear-gradient(135deg, rgba(255, 102, 196, 0.8), rgba(106, 0, 255, 0.3));
+    border-radius: 80% 0 80% 0;
+    top: 50%; left: 50%;
+    transform-origin: 0% 0%;
+    box-shadow: 0 0 15px rgba(180, 0, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.lotus .l1 { transform: rotate(0deg) translate(-50%, -50%); }
+.lotus .l2 { transform: rotate(45deg) translate(-50%, -50%); }
+.lotus .l3 { transform: rotate(90deg) translate(-50%, -50%); }
+.lotus .l4 { transform: rotate(135deg) translate(-50%, -50%); }
+.lotus .l5 { transform: rotate(180deg) translate(-50%, -50%); }
+.lotus .l6 { transform: rotate(225deg) translate(-50%, -50%); }
+.lotus .l7 { transform: rotate(270deg) translate(-50%, -50%); }
+.lotus .l8 { transform: rotate(315deg) translate(-50%, -50%); }
+
+/* ===================================================
+   DESIGN 7: VELVET WHIRL
+   =================================================== */
+.velvet {
+    background: linear-gradient(135deg, #120018, #000c1a);
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+.velvet .vortex-core {
+    position: absolute;
+    width: 100%; height: 100%;
+    background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.8) 90%);
+    z-index: 4;
+}
+.velvet .ribbon {
+    position: absolute;
+    width: 80%;
+    height: 80%;
+    top: 10%; left: 10%;
+    border-radius: 35%;
+    background: linear-gradient(0deg, rgba(0, 238, 255, 0.4), rgba(255, 0, 149, 0.4));
+    mix-blend-mode: exclusion;
+}
+.velvet .rib-1 { transform: rotate(0deg) scale(1); }
+.velvet .rib-2 { transform: rotate(90deg) scale(0.95); }
+.velvet .rib-3 { transform: rotate(180deg) scale(0.9); }
+.velvet .rib-4 { transform: rotate(270deg) scale(0.85); }
